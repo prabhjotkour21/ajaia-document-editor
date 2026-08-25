@@ -27,7 +27,7 @@ export default function Dashboard({
       setLoading(true);
       setError(null);
       const response = await fetch(
-        `http://localhost:5000/api/documents?ownerId=${currentUser._id}`,
+        `https://ajaia-document-editor.onrender.com/api/documents?ownerId=${currentUser._id}`,
       );
 
       if (!response.ok) {
@@ -53,7 +53,7 @@ export default function Dashboard({
       setSharedLoading(true);
       setSharedError(null);
       const response = await fetch(
-        `http://localhost:5000/api/documents/shared?userId=${currentUser._id}`,
+        `https://ajaia-document-editor.onrender.com/api/documents/shared?userId=${currentUser._id}`,
       );
 
       if (!response.ok) {
@@ -79,17 +79,20 @@ export default function Dashboard({
       setCreating(true);
       setError(null);
 
-      const response = await fetch("http://localhost:5000/api/documents", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      const response = await fetch(
+        "https://ajaia-document-editor.onrender.com/api/documents",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            title: "Untitled Document",
+            content: "",
+            ownerId: currentUser._id,
+          }),
         },
-        body: JSON.stringify({
-          title: "Untitled Document",
-          content: "",
-          ownerId: currentUser._id,
-        }),
-      });
+      );
 
       const data = await response.json();
 
@@ -129,7 +132,7 @@ export default function Dashboard({
       formData.append("ownerId", currentUser._id);
 
       const response = await fetch(
-        "http://localhost:5000/api/documents/import",
+        "https://ajaia-document-editor.onrender.com/api/documents/import",
         {
           method: "POST",
           body: formData,

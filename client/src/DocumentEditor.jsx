@@ -32,7 +32,7 @@ export default function DocumentEditor({
         setError(null);
 
         const response = await fetch(
-          `http://localhost:5000/api/documents/${documentId}`,
+          `https://ajaia-document-editor.onrender.com/api/documents/${documentId}`,
         );
         const data = await response.json();
 
@@ -60,7 +60,7 @@ export default function DocumentEditor({
       setSaveStatus(null);
 
       const response = await fetch(
-        `http://localhost:5000/api/documents/${documentId}`,
+        `https://ajaia-document-editor.onrender.com/api/documents/${documentId}`,
         {
           method: "PUT",
           headers: {
@@ -103,7 +103,7 @@ export default function DocumentEditor({
       setShareStatus(null);
 
       const response = await fetch(
-        `http://localhost:5000/api/documents/${documentId}/share`,
+        `https://ajaia-document-editor.onrender.com/api/documents/${documentId}/share`,
         {
           method: "POST",
           headers: {
