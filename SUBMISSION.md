@@ -75,7 +75,7 @@ See `README.md` for complete local setup instructions.
 ## 9. Walkthrough Video
 
 Video URL:  
-`<ADD_VIDEO_URL>`
+https://youtu.be/l0ZCSDKh5yE
 
 ## 10. Screenshots / Demo
 
